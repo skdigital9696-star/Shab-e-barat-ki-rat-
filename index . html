@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shab-e-Barat Mubarak</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0e14;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Chand (Moon) */
+        .moon {
+            position: absolute;
+            top: 100px; /* Ad ke niche rakha hai */
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.4);
+            z-index: 1;
+        }
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -20px;
+            width: 70px;
+            height: 70px;
+            background: #0a0e14;
+            border-radius: 50%;
+        }
+
+        /* Ad Section Styling */
+        .ad-container {
+            margin: 10px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 50px;
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 2s infinite;
+        }
+
+        @keyframes explode {
+            0% { transform: translateY(100vh); opacity: 1; }
+            50% { opacity: 1; }
+            100% { 
+                transform: translateY(-20vh) scale(20); 
+                box-shadow: 50px 50px #ffcc00, -50px -50px #ff3300, 50px -50px #00ffcc;
+                opacity: 0; 
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffcc00;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin: 15px auto;
+            max-width: 500px;
+        }
+
+        .shayari {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #f0e68c;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            width: 80%;
+            border-radius: 25px;
+            border: 1px solid #ffd700;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            cursor: pointer;
+            width: 85%;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'b08997db2dcfd34724785e15e1e34ec7',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script src="https://www.highperformanceformat.com/b08997db2dcfd34724785e15e1e34ec7/invoke.js"></script>
+    </div>
+    <div class="moon"></div>
+
+    <div class="firework" style="left: 15%; animation-delay: 0s;"></div>
+    <div class="firework" style="left: 85%; animation-delay: 0.8s;"></div>
+
+    <div class="container">
+        <h1>🌙 Shab-e-Barat Mubarak</h1>
+        
+        <div class="message-card">
+            <p class="shayari">
+                "Rehmaton ki hai yeh raat,<br>
+                Namazon ka rakhna sath,<br>
+                Manwa lena rab se har baat,<br>
+                Duaon mein rakhna humein yaad."
+            </p>
+            <p>Aaj faislon ki raat hai, Allah hum sabki maghfirat farmaye. Ameen!</p>
+            <h3 id="display-name">Aapki Taraf Se</h3>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="userName" placeholder="Apna Naam Likhein..." oninput="updateName()">
+            <br>
+            <button class="share-btn" onclick="shareNow()">WhatsApp Par Share Karein 📲</button>
+        </div>
+    </div>
+
+    <div class="ad-container" style="margin-top: 30px;">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'b08997db2dcfd34724785e15e1e34ec7',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script src="https://www.highperformanceformat.com/b08997db2dcfd34724785e15e1e34ec7/invoke.js"></script>
+    </div>
+    <script>
+        function updateName() {
+            let name = document.getElementById('userName').value;
+            document.getElementById('display-name').innerText = name ? "Mubarakbaad From: " + name : "Aapki Taraf Se";
+        }
+
+        function shareNow() {
+            let name = document.getElementById('userName').value || "Ek Dost";
+            let text = `🌙 *Shab-e-Barat Mubarak!* \n\n*${name}* ne aapko ek pyara sa paigham bheja hai. Neeche link par click karke dekhein: \n\n${window.location.href}`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`);
+        }
+    </script>
+</body>
+</html>
